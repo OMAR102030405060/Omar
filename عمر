@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تبرع لي</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 50px;
+    }
+    .container {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      margin: auto;
+    }
+    h1 {
+      color: #0077cc;
+    }
+    p {
+      font-size: 20px;
+      margin: 20px 0;
+      color: #333333;
+    }
+    .wallet {
+      font-size: 28px;
+      font-weight: bold;
+      background-color: #e0f7fa;
+      padding: 15px;
+      border-radius: 10px;
+      user-select: all;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .wallet:hover {
+      background-color: #b2ebf2;
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #888888;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>تبرع لي</h1>
+    <p>إذا حبيت تدعمني، تقدر تحول للمحفظة التالية:</p>
+    <div class="wallet" onclick="copyWallet()">7812221312</div>
+    <p><small>اضغط على الرقم لنسخه بسهولة</small></p>
+  </div>
+  <footer>شكراً لدعمكم ❤️</footer>
+
+  <script>
+    function copyWallet() {
+      const walletText = document.querySelector(".wallet").textContent;
+      navigator.clipboard.writeText(walletText).then(() => {
+        alert("تم نسخ رقم المحفظة!");
+      });
+    }
+  </script>
+</body>
+</html>
